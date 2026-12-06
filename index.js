@@ -10,6 +10,15 @@ app.get("/", (req, res) => {
   res.send("Server is running");
 });
 
+// Health check route
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Orbit backend is healthy",
+        timestamp: new Date().toISOString()
+    });
+});
+
 // DB Connection and Server Start
 const startServer = async () => {
   try {
